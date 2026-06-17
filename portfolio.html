@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أميرة محمود فوزي — مطوّرة تطبيقات موبايل وويب</title>
+<meta name="description" content="بورتفوليو أميرة محمود فوزي، مطوّرة تطبيقات موبايل وويب. مشاريع، مهارات، وطرق التواصل.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:#0c2740;
+    --ink-deep:#081b2d;
+    --ink-soft:#11304d;
+    --line:rgba(143,210,224,0.14);
+    --line-strong:rgba(143,210,224,0.30);
+    --paper:#eaf3f6;
+    --muted:#86aabd;
+    --muted-dim:#5c7e91;
+    --cyan:#8fd2e0;
+    --amber:#ffb454;
+    --amber-dim:#caa46a;
+    --success:#7fd9a6;
+    --success-dim:rgba(127,217,166,0.14);
+    --warn:#f2c572;
+    --warn-dim:rgba(242,197,114,0.14);
+    --radius:10px;
+    --container:1180px;
+    --font-display:'IBM Plex Sans Arabic', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font-display);
+    line-height:1.7;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+  }
+  ::selection{background:var(--amber); color:var(--ink-deep);}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--ink-deep);}
+  ::-webkit-scrollbar-thumb{background:var(--ink-soft); border:1px solid var(--line-strong);}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px; border-radius:4px;}
+
+  .ltr{direction:ltr; unicode-bidi:isolate; display:inline-block;}
+  .mono{font-family:var(--font-mono); letter-spacing:0.02em;}
+  .muted{color:var(--muted);}
+  .wrap{max-width:var(--container); margin-inline:auto; padding-inline:24px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before, .eyebrow::after{content:""; width:14px; height:1px; background:var(--cyan); opacity:0.6;}
+  .section{padding-block:clamp(64px,9vw,120px); position:relative;}
+  .section-head{max-width:640px; margin-bottom:clamp(36px,5vw,56px);}
+  .section-title{
+    font-size:clamp(1.6rem,3vw,2.4rem);
+    font-weight:700;
+    line-height:1.3;
+  }
+  .section-sub{color:var(--muted); margin-top:12px; font-size:1rem; max-width:520px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed; inset-inline:0; top:0; z-index:50;
+    background:rgba(8,27,45,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--container); margin-inline:auto; padding-inline:24px;
+    height:68px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600;}
+  .brand-mark{
+    width:36px; height:36px; border:1px solid var(--line-strong); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan);
+    position:relative;
+  }
+  .brand-mark::after{
+    content:""; position:absolute; inset:-5px; border:1px dashed var(--line-strong);
+    border-radius:11px; opacity:0.5;
+  }
+  .brand-name{font-size:0.98rem;}
+  .brand-role{display:block; font-family:var(--font-mono); font-size:0.66rem; color:var(--muted-dim); letter-spacing:0.06em;}
+
+  .nav-links{display:flex; align-items:center; gap:36px;}
+  .nav-link{
+    font-size:0.92rem; color:var(--muted); position:relative; padding-block:6px;
+    transition:color 0.2s ease;
+  }
+  .nav-link::after{
+    content:""; position:absolute; right:0; left:0; bottom:0; height:1px;
+    background:var(--amber); transform:scaleX(0); transition:transform 0.25s ease;
+  }
+  .nav-link:hover, .nav-link.active{color:var(--paper);}
+  .nav-link.active::after, .nav-link:hover::after{transform:scaleX(1);}
+
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.78rem;
+    border:1px solid var(--amber-dim); color:var(--amber);
+    padding:9px 16px; border-radius:6px; transition:all 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--amber); color:var(--ink-deep); border-color:var(--amber);}
+
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--paper);}
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-top:calc(68px + clamp(60px,9vw,110px));
+    padding-bottom:clamp(60px,9vw,100px);
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero-headline{
+    font-size:clamp(2.1rem,4.6vw,3.6rem); font-weight:700; line-height:1.25;
+  }
+  .hero-headline .accent{color:var(--amber);}
+  .hero-type{
+    margin-top:18px; font-family:var(--font-mono); font-size:1rem; color:var(--cyan);
+    min-height:1.6em;
+  }
+  .hero-type .cursor{display:inline-block; width:2px; height:1em; background:var(--cyan); margin-inline-start:3px; vertical-align:-2px; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-text{margin-top:22px; color:var(--muted); max-width:480px; font-size:1.02rem;}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-size:0.94rem; padding:13px 26px; border-radius:7px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px; transition:all 0.2s ease;
+    cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber); color:var(--ink-deep);}
+  .btn-primary:hover{background:#ffc578; transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line-strong); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+  .hero-specs{
+    display:flex; gap:22px; margin-top:42px; flex-wrap:wrap;
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-dim);
+  }
+  .hero-specs span{padding-inline-start:14px; border-inline-start:1px solid var(--line-strong);}
+  .hero-specs span:first-child{padding-inline-start:0; border-inline-start:none;}
+
+  /* schematic illustration */
+  .schematic{
+    position:relative; width:100%; max-width:440px; aspect-ratio:1/0.95; margin-inline:auto;
+  }
+  .schem-crosshair{position:absolute; width:16px; height:16px; opacity:0.5;}
+  .schem-crosshair::before, .schem-crosshair::after{content:""; position:absolute; background:var(--cyan);}
+  .schem-crosshair::before{width:100%; height:1px; top:50%; left:0;}
+  .schem-crosshair::after{width:1px; height:100%; left:50%; top:0;}
+  .cc-tl{top:0; left:0;} .cc-tr{top:0; right:0;} .cc-bl{bottom:0; left:0;} .cc-br{bottom:0; right:0;}
+
+  .schem-browser{
+    position:absolute; top:6%; left:0; width:68%; height:58%;
+    border:1px solid var(--line-strong); border-radius:8px; background:rgba(255,255,255,0.02);
+    overflow:hidden;
+  }
+  .schem-browser .bar{height:24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding-inline:10px;}
+  .schem-browser .bar i{width:6px; height:6px; border-radius:50%; background:var(--line-strong);}
+  .schem-browser .body{padding:14px;}
+  .schem-browser .skel{height:8px; background:var(--line); border-radius:3px; margin-bottom:9px;}
+  .schem-browser .skel.w60{width:60%;} .schem-browser .skel.w80{width:80%;} .schem-browser .skel.w40{width:40%;}
+  .schem-browser .block{height:42px; background:var(--line); border-radius:5px; margin-top:6px;}
+
+  .schem-phone{
+    position:absolute; bottom:2%; right:4%; width:32%; aspect-ratio:9/18.5;
+    border:2px solid var(--line-strong); border-radius:22px; background:var(--ink-soft);
+    overflow:hidden;
+  }
+  .schem-phone .notch{width:36%; height:6px; background:var(--line-strong); border-radius:4px; margin:9px auto 10px;}
+  .schem-phone .pbody{padding:0 10px;}
+  .schem-phone .pskel{height:6px; background:var(--line); border-radius:3px; margin-bottom:7px;}
+  .schem-phone .pcard{height:34px; background:var(--line); border-radius:6px; margin-bottom:8px;}
+  .schem-phone .pnav{position:absolute; bottom:8px; left:10px; right:10px; height:18px; display:flex; justify-content:space-around; align-items:center;}
+  .schem-phone .pnav i{width:4px; height:4px; border-radius:50%; background:var(--cyan); opacity:0.7;}
+
+  .schem-scanwrap{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:8px;}
+  .schem-scan{
+    position:absolute; left:0; right:0; top:-10%; height:2px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    box-shadow:0 0 12px var(--cyan);
+    animation:scan 5s linear infinite;
+  }
+  @keyframes scan{0%{top:-5%;} 100%{top:105%;}}
+
+  .schem-dim{position:absolute; font-family:var(--font-mono); font-size:0.66rem; color:var(--muted-dim);}
+  .dim-1{top:0; left:2%;}
+  .dim-2{bottom:0; right:2%; text-align:left;}
+  .dim-line{position:absolute; border-top:1px dashed var(--line-strong);}
+
+  /* ============ MARQUEE / STACK ============ */
+  .marquee-section{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding-block:26px; background:var(--ink-deep); overflow:hidden;}
+  .marquee-track{display:flex; gap:48px; width:max-content; animation:marquee 26s linear infinite;}
+  .marquee-track span{
+    font-family:var(--font-mono); font-size:0.92rem; color:var(--muted);
+    display:flex; align-items:center; gap:10px; white-space:nowrap;
+  }
+  .marquee-track span::before{content:"//"; color:var(--cyan); opacity:0.6;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ============ PROJECTS ============ */
+  .projects-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .project-card{
+    border:1px solid var(--line-strong); border-radius:var(--radius);
+    background:linear-gradient(160deg, rgba(255,255,255,0.025), transparent 60%);
+    padding:24px; display:flex; flex-direction:column; gap:14px;
+    transition:transform 0.25s ease, border-color 0.25s ease;
+  }
+  .project-card:hover{transform:translateY(-5px); border-color:var(--amber-dim);}
+  .project-meta{display:flex; justify-content:space-between; align-items:center;}
+  .version-tag{font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan); border:1px solid var(--line-strong); padding:3px 9px; border-radius:5px;}
+  .status-pill{font-family:var(--font-mono); font-size:0.68rem; padding:3px 10px; border-radius:20px; letter-spacing:0.03em;}
+  .status-done{color:var(--success); background:var(--success-dim); border:1px solid rgba(127,217,166,0.3);}
+  .status-progress{color:var(--warn); background:var(--warn-dim); border:1px solid rgba(242,197,114,0.3);}
+  .project-title{font-size:1.12rem; font-weight:600;}
+  .project-desc{color:var(--muted); font-size:0.92rem; flex-grow:1;}
+  .stack-chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .stack-chips li{font-family:var(--font-mono); font-size:0.7rem; color:var(--muted); border:1px solid var(--line); padding:3px 9px; border-radius:5px;}
+  .project-footer{display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--line);}
+  .project-link{font-size:0.86rem; color:var(--paper); display:flex; align-items:center; gap:6px; transition:color 0.2s ease;}
+  .project-link:hover{color:var(--amber);}
+
+  /* ============ PROFILE / SKILLS ============ */
+  .profile-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:start;}
+  .profile-text p{color:var(--muted); margin-bottom:16px; font-size:1rem;}
+  .profile-text strong{color:var(--paper);}
+  .profile-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;}
+  .profile-tags span{font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan); border:1px solid var(--line-strong); padding:5px 12px; border-radius:20px;}
+
+  .ruler{display:flex; flex-direction:column; gap:20px;}
+  .ruler-row{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center;}
+  .ruler-label{font-size:0.92rem;}
+  .ruler-scale{grid-column:1 / -1; display:flex; gap:5px;}
+  .ruler-tick{height:7px; flex:1; border-radius:2px; background:var(--line);}
+  .ruler-tick.filled{background:var(--cyan);}
+  .ruler-level{font-family:var(--font-mono); font-size:0.7rem; color:var(--muted-dim);}
+
+  /* ============ TITLE BLOCK / CONTACT ============ */
+  .titleblock-wrap{border:1px solid var(--line-strong); border-radius:var(--radius); overflow:hidden; background:var(--ink-deep);}
+  .titleblock-top{padding:32px clamp(24px,4vw,44px); border-bottom:1px solid var(--line-strong); display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .titleblock-top h3{font-size:clamp(1.5rem,2.6vw,2.1rem); font-weight:700; max-width:480px;}
+  .titleblock-cta{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .titleblock-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+  .tb-field{
+    padding:18px clamp(18px,3vw,28px); border-inline-end:1px solid var(--line-strong); border-top:1px solid var(--line);
+  }
+  .tb-field:nth-child(4n){border-inline-end:none;}
+  .tb-field .tb-label{font-family:var(--font-mono); font-size:0.64rem; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:6px;}
+  .tb-field .tb-value{font-size:0.92rem; word-break:break-word;}
+  .tb-icon{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border:1px solid var(--line-strong); border-radius:4px; font-family:var(--font-mono); font-size:0.58rem; margin-inline-end:6px; color:var(--cyan);}
+
+  footer{padding-block:28px; text-align:center;}
+  footer p{font-family:var(--font-mono); font-size:0.74rem; color:var(--muted-dim);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .schematic{margin-top:36px;}
+    .projects-grid{grid-template-columns:repeat(2,1fr);}
+    .profile-grid{grid-template-columns:1fr; gap:40px;}
+    .titleblock-grid{grid-template-columns:repeat(2,1fr);}
+    .tb-field:nth-child(2n){border-inline-end:none;}
+    .nav-links{
+      position:fixed; inset-inline:0; top:68px; background:var(--ink-deep);
+      border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start;
+      padding:18px 24px 26px; gap:18px; transform:translateY(-110%); transition:transform 0.3s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-cta{order:99;}
+    .nav-toggle{display:flex;}
+  }
+  @media (max-width:560px){
+    .projects-grid{grid-template-columns:1fr;}
+    .titleblock-grid{grid-template-columns:1fr;}
+    .tb-field{border-inline-end:none;}
+    .hero-specs span{padding-inline-start:0; border-inline-start:none; width:100%;}
+    .titleblock-top{flex-direction:column; align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner wrap">
+    <a href="#" class="brand">
+      <span class="brand-mark">A.F</span>
+      <span>
+        <span class="brand-name">أميرة فوزي</span>
+        <span class="brand-role">MOBILE &amp; WEB DEV</span>
+      </span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+      <li><a href="#stack" class="nav-link">الأدوات</a></li>
+      <li><a href="#projects" class="nav-link">المشاريع</a></li>
+      <li><a href="#profile" class="nav-link">عني</a></li>
+      <li><a href="#contact" class="nav-cta">تواصل معايا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">SPEC: MOBILE + WEB</span>
+      <h1 class="hero-headline">
+        بحوّل الأفكار لتطبيقات <span class="accent">شغّالة فعلاً</span><br>على الموبايل والويب
+      </h1>
+      <div class="hero-type mono" id="heroType"><span class="cursor"></span></div>
+      <p class="hero-text">
+        بكتب كود نضيف، وبصمم تجربة استخدام بسيطة، وبسلّم منتج جاهز للنشر —
+        من أول رسمة الفكرة لحد ما تنزل على المتجر أو تطلع لايف على الإنترنت.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">شوف شغلي<span class="ltr">→</span></a>
+        <a href="#contact" class="btn btn-ghost">تواصل معايا</a>
+      </div>
+      <div class="hero-specs">
+        <span class="ltr">PLATFORMS: iOS / ANDROID / WEB</span>
+        <span class="ltr">3+ YEARS</span>
+        <span class="ltr">REMOTE READY</span>
+      </div>
+    </div>
+
+    <div class="schematic" aria-hidden="true">
+      <span class="schem-crosshair cc-tl"></span>
+      <span class="schem-crosshair cc-tr"></span>
+      <span class="schem-crosshair cc-bl"></span>
+      <span class="schem-crosshair cc-br"></span>
+
+      <div class="schem-browser">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <div class="skel w40"></div>
+          <div class="skel w80"></div>
+          <div class="skel w60"></div>
+          <div class="block"></div>
+        </div>
+        <div class="schem-scanwrap"><div class="schem-scan"></div></div>
+      </div>
+
+      <div class="schem-phone">
+        <div class="notch"></div>
+        <div class="pbody">
+          <div class="pskel" style="width:50%"></div>
+          <div class="pcard"></div>
+          <div class="pcard"></div>
+        </div>
+        <div class="pnav"><i></i><i></i><i></i></div>
+      </div>
+
+      <span class="schem-dim dim-1 ltr">1440 × 900</span>
+      <span class="schem-dim dim-2 ltr">360 × 780</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee-section" id="stack" aria-label="الأدوات والتكنولوجيا">
+  <div class="marquee-track ltr">
+    <span>FLUTTER</span><span>REACT</span><span>REACT NATIVE</span><span>NEXT.JS</span>
+    <span>NODE.JS</span><span>FIREBASE</span><span>POSTGRESQL</span><span>MONGODB</span>
+    <span>GIT</span><span>FIGMA</span><span>REST API</span><span>GRAPHQL</span>
+    <span>FLUTTER</span><span>REACT</span><span>REACT NATIVE</span><span>NEXT.JS</span>
+    <span>NODE.JS</span><span>FIREBASE</span><span>POSTGRESQL</span><span>MONGODB</span>
+    <span>GIT</span><span>FIGMA</span><span>REST API</span><span>GRAPHQL</span>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">RELEASE LOG</span>
+      <h2 class="section-title">سجل الإصدارات — مشاريع نزلت أو في الطريق</h2>
+      <p class="section-sub">كل مشروع هنا معامل كـ Release له نسخة وحالة، زي أي منتج برمجي حقيقي.</p>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v1.0</span>
+          <span class="status-pill status-done">مكتمل</span>
+        </div>
+        <h3 class="project-title">تطبيق توصيل طلبات <span class="mono muted">— وصّلني</span></h3>
+        <p class="project-desc">تطبيق توصيل بين المطاعم والعملاء، بتتبع لحظي للطلب على الخريطة ونظام إشعارات فوري للسائق والعميل.</p>
+        <ul class="stack-chips ltr">
+          <li>Flutter</li><li>Firebase</li><li>Maps API</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2025</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v2.1</span>
+          <span class="status-pill status-done">مكتمل</span>
+        </div>
+        <h3 class="project-title">منصة حجز مواعيد <span class="mono muted">— ميعادك</span></h3>
+        <p class="project-desc">تطبيق لحجز مواعيد العيادات والصالونات، مع لوحة تحكم لصاحب البيزنس لإدارة المواعيد والعملاء.</p>
+        <ul class="stack-chips ltr">
+          <li>React Native</li><li>Node.js</li><li>MongoDB</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2025</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v1.0</span>
+          <span class="status-pill status-done">مكتمل</span>
+        </div>
+        <h3 class="project-title">متجر إلكتروني متكامل</h3>
+        <p class="project-desc">متجر بنظام دفع آمن ولوحة تحكم لإدارة المنتجات والطلبات، مبني للسرعة وتحسين محركات البحث.</p>
+        <ul class="stack-chips ltr">
+          <li>Next.js</li><li>Stripe</li><li>Sanity CMS</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2024</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v0.9</span>
+          <span class="status-pill status-progress">قيد التطوير</span>
+        </div>
+        <h3 class="project-title">تطبيق تتبع لياقة <span class="mono muted">— خطوة</span></h3>
+        <p class="project-desc">تتبع التمارين والنشاط اليومي مع مزامنة بيانات الصحة من الموبايل وتقارير أسبوعية للمستخدم.</p>
+        <ul class="stack-chips ltr">
+          <li>Flutter</li><li>Firebase</li><li>HealthKit</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2026</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v1.0</span>
+          <span class="status-pill status-done">مكتمل</span>
+        </div>
+        <h3 class="project-title">لوحة تحكم تحليلات SaaS</h3>
+        <p class="project-desc">لوحة لمتابعة بيانات الشركات وتحليل الأداء لحظيًا، مع رسوم بيانية تفاعلية وتصدير تقارير.</p>
+        <ul class="stack-chips ltr">
+          <li>React</li><li>Node.js</li><li>PostgreSQL</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2024</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-meta">
+          <span class="version-tag ltr">v1.0</span>
+          <span class="status-pill status-done">مكتمل</span>
+        </div>
+        <h3 class="project-title">صفحات تسويقية للشركات الناشئة</h3>
+        <p class="project-desc">صفحات هبوط سريعة الأداء مبنية بمعايير SEO عالية، استُخدمت في حملات تسويقية لعدة عملاء.</p>
+        <ul class="stack-chips ltr">
+          <li>React</li><li>Tailwind</li><li>Vercel</li>
+        </ul>
+        <div class="project-footer">
+          <span class="mono muted ltr">2023</span>
+          <a href="#" class="project-link">تفاصيل المشروع <span class="ltr">←</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE / SKILLS ============ -->
+<section class="section" id="profile" style="background:var(--ink-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap profile-grid">
+    <div class="reveal">
+      <span class="eyebrow">PROFILE</span>
+      <h2 class="section-title" style="margin-bottom:18px;">مين أنا وبشتغل إزاي</h2>
+      <div class="profile-text">
+        <p>مبرمجة <strong>موبايل وويب</strong> بشتغل من أول تصميم الفكرة وتجربة الاستخدام، لحد ما أوصل لمنتج جاهز للنشر على الستورز أو لايف على الإنترنت.</p>
+        <p>بفضّل الكود اللي يبقى <strong>سهل القراءة وسهل التطوير بعدين</strong>، وبحافظ على تواصل واضح مع العميل في كل خطوة من المشروع.</p>
+      </div>
+      <div class="profile-tags">
+        <span>Clean Code</span><span>Cross-Platform</span><span>API Design</span><span>Performance</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="ruler">
+        <div class="ruler-row">
+          <span class="ruler-label">Flutter</span>
+          <span class="ruler-level ltr">ADVANCED</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">React / Next.js</span>
+          <span class="ruler-level ltr">ADVANCED</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">React Native</span>
+          <span class="ruler-level ltr">ADVANCED</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">Node.js &amp; REST/GraphQL APIs</span>
+          <span class="ruler-level ltr">INTERMEDIATE+</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">Firebase / Backend Services</span>
+          <span class="ruler-level ltr">ADVANCED</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">قواعد بيانات SQL / NoSQL</span>
+          <span class="ruler-level ltr">INTERMEDIATE</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+        <div class="ruler-row">
+          <span class="ruler-label">Git &amp; CI/CD</span>
+          <span class="ruler-level ltr">ADVANCED</span>
+          <div class="ruler-scale">
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick filled"></div><div class="ruler-tick filled"></div>
+            <div class="ruler-tick"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / TITLE BLOCK ============ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">CONTACT</span>
+      <h2 class="section-title">عندك مشروع في بالك؟</h2>
+      <p class="section-sub">سيبلي رسالة أو ابعت إيميل، ورجع لك بسرعة بخطة واضحة للمشروع.</p>
+    </div>
+
+    <div class="titleblock-wrap reveal">
+      <div class="titleblock-top">
+        <h3>يلا نبني المشروع اللي في بالك.</h3>
+        <div class="titleblock-cta">
+          <a href="mailto:af2739589@gmail.com" class="btn btn-primary">ابعت إيميل</a>
+          <a href="#" class="btn btn-ghost">نزّل السي-في</a>
+        </div>
+      </div>
+      <div class="titleblock-grid">
+        <div class="tb-field">
+          <span class="tb-label">الاسم</span>
+          <span class="tb-value">أميرة محمود فوزي</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label">التخصص</span>
+          <span class="tb-value">Mobile &amp; Web Developer</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label">البريد الإلكتروني</span>
+          <span class="tb-value ltr">af2739589@gmail.com</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label">الهاتف / واتساب</span>
+          <span class="tb-value ltr">+20 112 940 1327</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label"><span class="tb-icon">GH</span>GitHub</span>
+          <span class="tb-value ltr">github.com/amirafawzy</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label"><span class="tb-icon">in</span>LinkedIn</span>
+          <span class="tb-value ltr">linkedin.com/in/amirafawzy</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label">الموقع</span>
+          <span class="tb-value">مصر — عن بُعد</span>
+        </div>
+        <div class="tb-field">
+          <span class="tb-label">آخر تحديث</span>
+          <span class="tb-value ltr">2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="ltr">SHEET 01/01 · SCALE 1:1 · © 2026 AMIRA FAWZY</p>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // reveal on scroll
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i % 3) * 0.08 + 's';
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+
+  // active nav link on scroll
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navAnchors = document.querySelectorAll('.nav-link');
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        const match = document.querySelector('.nav-link[href="#' + entry.target.id + '"]');
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => navIo.observe(s));
+
+  // typewriter
+  const heroType = document.getElementById('heroType');
+  const phrases = ['MOBILE DEVELOPER', 'WEB DEVELOPER', 'FLUTTER · REACT · NODE.JS'];
+  if (reduceMotion) {
+    heroType.textContent = phrases[0];
+  } else {
+    let pIndex = 0, charIndex = 0, deleting = false;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    function tick() {
+      const current = phrases[pIndex];
+      if (!deleting) {
+        charIndex++;
+        heroType.textContent = current.slice(0, charIndex);
+        heroType.appendChild(cursor);
+        if (charIndex === current.length) { deleting = true; setTimeout(tick, 1600); return; }
+      } else {
+        charIndex--;
+        heroType.textContent = current.slice(0, charIndex);
+        heroType.appendChild(cursor);
+        if (charIndex === 0) { deleting = false; pIndex = (pIndex + 1) % phrases.length; }
+      }
+      setTimeout(tick, deleting ? 35 : 65);
+    }
+    tick();
+  }
+</script>
+</body>
+</html>
